@@ -1,5 +1,5 @@
 # publishing_logic
-Requires: Ruby >= v 1.9 and Rails >= v 3
+Requires: Ruby >= 4.0.1 and Rails >= 8.0 (compatible with Rails 8.1+)
 
 ### Installation
 

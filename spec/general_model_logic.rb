@@ -14,13 +14,13 @@ shared_examples_for 'a model with publish logic' do
 
       describe "newest first" do
         it "should be the most recently published object" do
-          @class.published.newest.should == @object1
+          expect(@class.published.newest).to eq(@object1)
         end
       end
 
       describe "oldest first" do
         it "should be the object published the longest ago" do
-          @class.published.oldest.should == @object3
+          expect(@class.published.oldest).to eq(@object3)
         end
       end
     end
@@ -31,19 +31,19 @@ shared_examples_for 'a model with publish logic' do
       end
 
       it "should return the items, oldest first" do
-        @class.by_publication_date_oldest_first.pluck(:id).should == [@object3,
+        expect(@class.by_publication_date_oldest_first.pluck(:id)).to eq([@object3,
                                                                      @object2,
-                                                                     @object1].map(&:id)
+                                                                     @object1].map(&:id))
       end
 
       it "should order by created_at date if published_ats are equal" do
         @object2b = make(@class, :publishing_enabled => true,
                                  :published_at => @object2.published_at,
                                  :created_at => 3.days.ago)
-        @class.by_publication_date_oldest_first.pluck(:id).should == [@object3,
+        expect(@class.by_publication_date_oldest_first.pluck(:id)).to eq([@object3,
                                                                      @object2b,
                                                                      @object2,
-                                                                     @object1].map(&:id)
+                                                                     @object1].map(&:id))
       end
     end
 
@@ -53,9 +53,9 @@ shared_examples_for 'a model with publish logic' do
       end
 
       it "should return the items, newest first" do
-        @class.by_publication_date_newest_first.map(&:id).should == [@object1,
+        expect(@class.by_publication_date_newest_first.map(&:id)).to eq([@object1,
                                                                      @object2,
-                                                                     @object3].map(&:id)
+                                                                     @object3].map(&:id))
       end
 
       it "should order by created_at date if published_ats are equal" do
@@ -63,10 +63,10 @@ shared_examples_for 'a model with publish logic' do
                          :publishing_enabled => true,
                          :published_at => @object2.published_at,
                          :created_at => 3.days.from_now)
-        @class.by_publication_date_newest_first.map(&:id).should == [@object1,
+        expect(@class.by_publication_date_newest_first.map(&:id)).to eq([@object1,
                                                                      @object2b,
                                                                      @object2,
-                                                                     @object3].map(&:id)
+                                                                     @object3].map(&:id))
       end
     end
 
@@ -74,7 +74,7 @@ shared_examples_for 'a model with publish logic' do
       creation_time = 2.days.ago
       publish_time = 1.days.ago
       5.times { make(@class, :created_at => creation_time, :published_at => publish_time) }
-      @class.by_publication_date_newest_first.map(&:id).should == @class.by_publication_date_oldest_first.map(&:id).reverse
+      expect(@class.by_publication_date_newest_first.map(&:id)).to eq(@class.by_publication_date_oldest_first.map(&:id).reverse)
     end
   end
 end

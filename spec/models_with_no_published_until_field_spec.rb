@@ -5,19 +5,19 @@ describe 'Using publishing logic on models with no published until field' do
   describe "published?" do
     describe "with publishing enabled" do
       it "should be published by default" do
-        make_article(:publishing_enabled => true,
-                     :published_at => nil).should be_published
+        expect(make_article(:publishing_enabled => true,
+                     :published_at => nil)).to be_published
       end
 
       it "should not be published if the published_at datetime is in the future" do
-        make_article(:publishing_enabled => true,
-                     :published_at => 5.seconds.from_now).should_not be_published
+        expect(make_article(:publishing_enabled => true,
+                     :published_at => 5.seconds.from_now)).not_to be_published
       end
     end
     describe "with publishing disabled" do
       it "should not be published" do
-        make_article(:publishing_enabled => false,
-                     :published_at => 1.days.ago).should_not be_published
+        expect(make_article(:publishing_enabled => false,
+                     :published_at => 1.days.ago)).not_to be_published
       end
     end
   end
@@ -25,18 +25,18 @@ describe 'Using publishing logic on models with no published until field' do
   describe "published scope" do
     it "should include published objects" do
       article = make_article(:publishing_enabled => true)
-      Article.published.should == [article]
+      expect(Article.published).to eq([article])
     end
 
     it "should not include any unpublished objects" do
       make_article(:publishing_enabled => false)
-      Article.published.should be_empty
+      expect(Article.published).to be_empty
     end
 
     it "should not include objects with a published_at in the future" do
       make_article(:publishing_enabled => true,
                    :published_at => 5.seconds.from_now)
-      Article.published.should be_empty
+      expect(Article.published).to be_empty
     end
   end
 
