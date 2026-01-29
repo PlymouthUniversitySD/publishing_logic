@@ -14,11 +14,13 @@ Gem::Specification.new do |gem|
   gem.require_paths = ["lib"]
   gem.version       = File.exist?('VERSION') ? File.read('VERSION') : ""
 
-  gem.add_development_dependency 'rake'
-  gem.add_development_dependency 'rspec'
-  gem.add_development_dependency 'rspec-rails'
-  gem.add_development_dependency 'activesupport', ">= 3.0.0"
-  gem.add_development_dependency 'activerecord', ">= 3.0.0"
-  gem.add_development_dependency 'database_cleaner', ">= 0.5.0"
-  gem.add_development_dependency 'sqlite3'
+  gem.required_ruby_version = '>= 4.0.1'
+
+  gem.add_development_dependency 'rake', '~> 13.2'
+  gem.add_development_dependency 'rspec', '~> 3.13'
+  gem.add_development_dependency 'rspec-rails', '>= 8.0'
+  gem.add_development_dependency 'activesupport', '>= 8.0'
+  gem.add_development_dependency 'activerecord', '>= 8.0'
+  gem.add_development_dependency 'database_cleaner-active_record', '~> 2.2'
+  gem.add_development_dependency 'sqlite3', '~> 2.5'
 end
